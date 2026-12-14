@@ -124,7 +124,24 @@ func Render(room [][]bool) string {
 }
 
 func Occupancy(room [][]bool) float64 {
+	total := 0
+	taken := 0
 
+	for _, row := range room {
+		for _, seat := range row {
+			total++
+
+			if seat {
+				taken++
+			}
+		}
+	}
+
+	if total == 0 {
+		return 0
+	}
+
+	return float64(taken) / float64(total) * 100
 }
 
 func main() {}
