@@ -42,7 +42,29 @@ func Reserve(room [][]bool, seat string) error {
 }
 
 func FindBlock(room [][]bool, k int) (string, bool) {
+	if k <= 0 {
+		return "", false
+	}
 
+	for i, row := range room {
+		count := 0
+
+		for j, taken := range row {
+			if !taken {
+				count++
+			} else {
+				count = 0
+			}
+
+			if count == k {
+				start := j - k + 1
+				seat := fmt.Sprintf("%c%d", 'A'+i, start+1)
+				return seat, true
+			}
+		}
+	}
+
+	return "", false
 }
 
 func ReserveBlock(room [][]bool, k int) ([]string, error) {
