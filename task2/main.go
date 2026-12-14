@@ -144,4 +144,32 @@ func Occupancy(room [][]bool) float64 {
 	return float64(taken) / float64(total) * 100
 }
 
-func main() {}
+func main() {
+	room := NewRoom(4, 8)
+
+	seats := []string{
+		"A3", "A4", "B1", "B2", "B3", "B7", "C5", "D2",
+		"Z1", "A9", "A3", "B",
+	}
+
+	for _, seat := range seats {
+		err := Reserve(room, seat)
+
+		if err != nil {
+			fmt.Println("error:", err)
+		}
+	}
+
+	for _, k := range []int{3, 6, 7} {
+		block, err := ReserveBlock(room, k)
+
+		if err != nil {
+			fmt.Println("block error:", err)
+		} else {
+			fmt.Printf("block of %d: %v\n", k, block)
+		}
+	}
+
+	fmt.Print(Render(room))
+	fmt.Printf("occupancy: %.1f%%\n", Occupancy(room))
+}
