@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"strconv"
+	"strings"
 )
 
 func NewRoom(rows, cols int) [][]bool {
@@ -91,7 +92,35 @@ func ReserveBlock(room [][]bool, k int) ([]string, error) {
 }
 
 func Render(room [][]bool) string {
+	if len(room) == 0 {
+		return ""
+	}
 
+	var result strings.Builder
+
+	result.WriteString(" ")
+
+	for j := range room[0] {
+		fmt.Fprintf(&result, " %d", j+1)
+	}
+
+	result.WriteString("\n")
+
+	for i, row := range room {
+		fmt.Fprintf(&result, "%c", 'A'+i)
+
+		for _, taken := range row {
+			if taken {
+				result.WriteString(" X")
+			} else {
+				result.WriteString(" .")
+			}
+		}
+
+		result.WriteString("\n")
+	}
+
+	return result.String()
 }
 
 func Occupancy(room [][]bool) float64 {
