@@ -1,5 +1,10 @@
 package main
 
+import (
+	"fmt"
+	"strconv"
+)
+
 func NewRoom(rows, cols int) [][]bool {
 	room := make([][]bool, rows)
 
@@ -11,7 +16,29 @@ func NewRoom(rows, cols int) [][]bool {
 }
 
 func Reserve(room [][]bool, seat string) error {
+	if len(seat) < 2 || seat[0] < 'A' || seat[0] > 'Z' {
+		return fmt.Errorf("invalid seat %q", seat)
+	}
 
+	row := int(seat[0] - 'A')
+
+	number, err := strconv.Atoi(seat[1:])
+	if err != nil {
+		return fmt.Errorf("invalid seat %q", seat)
+	}
+
+	col := number - 1
+
+	if row >= len(room) || col < 0 || col >= len(room[row]) {
+		return fmt.Errorf("seat %s does not exist", seat)
+	}
+
+	if room[row][col] {
+		return fmt.Errorf("seat %s is already taken", seat)
+	}
+
+	room[row][col] = true
+	return nil
 }
 
 func FindBlock(room [][]bool, k int) (string, bool) {
