@@ -1,7 +1,13 @@
 package main
 
 func NewRoom(rows, cols int) [][]bool {
+	room := make([][]bool, rows)
 
+	for i := range room {
+		room[i] = make([]bool, cols)
+	}
+
+	return room
 }
 
 func Reserve(room [][]bool, seat string) error {
