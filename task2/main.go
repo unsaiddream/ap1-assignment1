@@ -172,4 +172,5 @@ func main() {
 
 	fmt.Print(Render(room))
 	fmt.Printf("occupancy: %.1f%%\n", Occupancy(room))
+
 }
