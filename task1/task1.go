@@ -48,7 +48,11 @@ func copyBook(id int) (status string) {
 }
 
 func main() {
-	//fmt.Println("fib(3) =", fib(3))
-	//fmt.Println("status:", copyBook(7))
-	//fmt.Println("status:", copyBook(0))
+	// so trace() executes immediately cuz of defer
+	// evaluates the func value at the start
+	// returned function executes at the function exit (finish)
+
+	fmt.Println("fib(3) =", fib(3))
+	fmt.Println("status:", copyBook(7))
+	fmt.Println("status:", copyBook(0))
 }
