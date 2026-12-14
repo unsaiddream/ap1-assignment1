@@ -27,6 +27,26 @@ func fib(n int) int {
 	return fib(n-1) + fib(n-2)
 }
 
+func copyBook(id int) (status string) {
+	defer trace(fmt.Sprintf("copyBook(%d)", id))()
+
+	defer func() {
+		status += " (cleanup done)"
+	}()
+
+	fmt.Println("  open source")
+	defer fmt.Println("  close source")
+
+	if id <= 0 {
+		return "invalid id"
+	}
+
+	fmt.Println("  open target")
+	defer fmt.Println("  close target")
+
+	return "copied"
+}
+
 func main() {
 	//fmt.Println("fib(3) =", fib(3))
 	//fmt.Println("status:", copyBook(7))
