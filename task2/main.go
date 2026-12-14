@@ -68,7 +68,26 @@ func FindBlock(room [][]bool, k int) (string, bool) {
 }
 
 func ReserveBlock(room [][]bool, k int) ([]string, error) {
+	start, found := FindBlock(room, k)
 
+	if !found {
+		return nil, fmt.Errorf("no block of %d free seats", k)
+	}
+
+	row := int(start[0] - 'A')
+	number, _ := strconv.Atoi(start[1:])
+	col := number - 1
+
+	seats := make([]string, 0, k)
+
+	for i := 0; i < k; i++ {
+		room[row][col+i] = true
+
+		seat := fmt.Sprintf("%c%d", 'A'+row, col+i+1)
+		seats = append(seats, seat)
+	}
+
+	return seats, nil
 }
 
 func Render(room [][]bool) string {
